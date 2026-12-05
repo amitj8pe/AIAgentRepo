@@ -1,0 +1,11 @@
+[
+ {"id":"pizza-a","name":"Demo Pizza A","lat":37.665,"lng":-121.875,"items":[["cheese pizza","large",1099],["cheese pizza","medium",899]]},
+ {"id":"pizza-b","name":"Demo Pizza B","lat":37.682,"lng":-121.893,"items":[["cheese pizza","large",1299],["cheese pizza","medium",799]]},
+ {"id":"pizza-c","name":"Demo Pizza C","lat":37.701,"lng":-121.897,"items":[["cheese pizza","large",999]]},
+ {"id":"pizza-far","name":"Demo Outside Radius Pizza","lat":37.88,"lng":-121.88,"items":[["cheese pizza","large",399]]},
+ {"id":"rice-a","name":"Demo Biryani A","lat":37.673,"lng":-121.888,"items":[["chicken biryani","single serving",1199]]},
+ {"id":"rice-b","name":"Demo Biryani B","lat":37.69,"lng":-121.895,"items":[["chicken biryani","single serving",1399],["chicken biryani","family pack",2599]]},
+ {"id":"rice-c","name":"Demo Biryani C","lat":37.699,"lng":-121.88,"items":[["chicken biryani","single serving",1099]]},
+ {"id":"rice-d","name":"Demo Biryani D","lat":37.679,"lng":-121.87,"items":[["chicken biryani","unknown",899]]},
+ {"id":"burger-a","name":"Demo Burger A","lat":37.671,"lng":-121.877,"items":[["veggie burger","single burger",699]]}
+]

@@ -1,0 +1,9 @@
+from typing import Protocol
+from food_agent.models import Coordinates, Intent, Restaurant, MenuQuote
+
+class LocationProvider(Protocol):
+    async def geocode(self, location: str) -> Coordinates: ...
+class RestaurantProvider(Protocol):
+    async def discover(self, intent: Intent, center: Coordinates, radius: float) -> list[Restaurant]: ...
+class MenuProvider(Protocol):
+    async def quotes(self, intent: Intent, restaurant: Restaurant) -> list[MenuQuote]: ...

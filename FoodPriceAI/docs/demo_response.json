@@ -1,0 +1,103 @@
+{
+  "mode": "demo",
+  "intent": {
+    "item": "cheese pizza",
+    "portion": "large",
+    "budget_cents": null
+  },
+  "radius_miles": 5.0,
+  "candidates_found": 3,
+  "candidates_checked": 3,
+  "groups": [
+    {
+      "portion": "large",
+      "options": [
+        {
+          "restaurant": {
+            "id": "pizza-c",
+            "name": "Demo Pizza C",
+            "address": "Fictional Pleasanton-area location",
+            "coordinates": {
+              "lat": 37.701,
+              "lng": -121.897
+            },
+            "website": null,
+            "maps_url": null,
+            "attribution": null
+          },
+          "distance_miles": 2.933,
+          "quote": {
+            "restaurant_id": "pizza-c",
+            "item": "cheese pizza",
+            "portion": "large",
+            "price_cents": 999,
+            "currency": "USD",
+            "evidence": "demo",
+            "source_url": null,
+            "order_url": null,
+            "checked_at": "2026-12-03T00:42:51.058946Z"
+          }
+        },
+        {
+          "restaurant": {
+            "id": "pizza-a",
+            "name": "Demo Pizza A",
+            "address": "Fictional Pleasanton-area location",
+            "coordinates": {
+              "lat": 37.665,
+              "lng": -121.875
+            },
+            "website": null,
+            "maps_url": null,
+            "attribution": null
+          },
+          "distance_miles": 0.18,
+          "quote": {
+            "restaurant_id": "pizza-a",
+            "item": "cheese pizza",
+            "portion": "large",
+            "price_cents": 1099,
+            "currency": "USD",
+            "evidence": "demo",
+            "source_url": null,
+            "order_url": null,
+            "checked_at": "2026-12-03T00:42:51.058879Z"
+          }
+        },
+        {
+          "restaurant": {
+            "id": "pizza-b",
+            "name": "Demo Pizza B",
+            "address": "Fictional Pleasanton-area location",
+            "coordinates": {
+              "lat": 37.682,
+              "lng": -121.893
+            },
+            "website": null,
+            "maps_url": null,
+            "attribution": null
+          },
+          "distance_miles": 1.684,
+          "quote": {
+            "restaurant_id": "pizza-b",
+            "item": "cheese pizza",
+            "portion": "large",
+            "price_cents": 1299,
+            "currency": "USD",
+            "evidence": "demo",
+            "source_url": null,
+            "order_url": null,
+            "checked_at": "2026-12-03T00:42:51.058930Z"
+          }
+        }
+      ]
+    }
+  ],
+  "unknown_portion": [],
+  "unpriced": [],
+  "warnings": [
+    "Pickup item prices only; tax, fees, tips and delivery are excluded. Distance is straight-line, not driving distance.",
+    "Rankings cover discovered and checked candidates only, not every restaurant. Compare portions within each group; merchant size labels may differ.",
+    "FICTIONAL DEMO DATA. No real restaurants, prices or order links."
+  ]
+}
