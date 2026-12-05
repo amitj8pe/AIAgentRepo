@@ -1,4 +1,31 @@
-# FoodPrice AI — Capstone 01
+# FoodPrice AI — Applied AI Engineering Capstone
+
+[![Live demo](https://img.shields.io/badge/Launch-Live_AI_Agent-16803C?style=for-the-badge)](https://amitaiagents.onrender.com/)
+[![Portfolio](https://img.shields.io/badge/Developer-AI_Portfolio-24292f?style=for-the-badge&logo=github)](https://github.com/amitj8pe)
+
+## Live demonstration
+
+**[Try FoodPrice AI](https://amitaiagents.onrender.com/)** — deployed on Render.
+
+Enter a food item (e.g. large cheese pizza or chicken biryani), a US ZIP code such as 94568, and a radius of up to five miles. The application discovers nearby restaurants, researches public menu prices and ranks comparable pickup options. Prices and availability must be confirmed with the merchant.
+
+## Architecture at a glance
+
+```mermaid
+flowchart TD
+    A[Browser] --> B[FastAPI / Uvicorn]
+    B --> C[Agent service]
+    C --> D[OpenAI intent extraction]
+    C --> E[Google Places and Geocoding]
+    D --> F[Concurrent web menu research]
+    E --> F
+    F --> G[Source checks and deterministic ranking]
+    G --> H[Ranked results and merchant links]
+```
+
+The design separates AI-assisted research from deterministic distance and price rules. The application supports interchangeable providers, typed data contracts, asynchronous menu research and offline regression tests. Docker configuration is included; the public demo is hosted on Render. This is an educational prototype rather than a production marketplace.
+
+## Local development and technical reference
 
 A local-first, extensible food-price comparison agent. Ask for a food item, supply a US ZIP/address or browser coordinates, and receive nearby pickup options grouped by portion and sorted by item price. The default radius is 5 miles (straight-line). This is an educational prototype, not a production marketplace.
 
@@ -43,9 +70,9 @@ MAX_RESTAURANTS=6
 MENU_CONCURRENCY=3
 ```
 
-Restart the server. The first model extracts the requested item, portion and optional budget. Google geocodes the user location and discovers restaurant candidates; Python applies the distance cutoff. The search model uses the Responses API hosted web search tool to research the public menus of individual branches. The app checks that supplied menu and order URLs occur in the tool's source list or citation annotations. It rejects unsourced quotes, ranks integer cents, and keeps unknown portions separate. Source presence is not independent factual verification: inspect links and confirm the price, portion and availability before ordering. The selected models are configurable and need to be available on your account with the relevant tools enabled. No actual live integration test was run with credentials.
+Restart the server. The first model extracts the requested item, portion and optional budget. Google geocodes the user location and discovers restaurant candidates; Python applies the distance cutoff. The search model uses the Responses API hosted web search tool to research the public menus of individual branches. The app checks that supplied menu and order URLs occur in the tool's source list or citation annotations. It rejects unsourced quotes, ranks integer cents, and keeps unknown portions separate. Source presence is not independent factual verification: inspect links and confirm the price, portion and availability before ordering. The selected models are configurable and need to be available on your account with the relevant tools enabled. The original automated tests are offline; the developer subsequently confirmed live operation during local testing.
 
-Live searches incur Google and OpenAI charges; each request may require a geocode, one Places search, an intent model call and up to MAX_RESTAURANTS web-research model calls (each may perform multiple web searches). Configure spending limits and keep the server local. The default six-candidate cap limits cost and coverage; no guarantee of finding the absolute lowest price across every restaurant. If no price can be found, the UI shows unpriced candidates and any available websites. No automatic checkout, availability guarantee, delivery fee comparison, or payment processing. No real food order is placed.
+Live searches incur Google and OpenAI charges; each request may require a geocode, one Places search, an intent model call and up to MAX_RESTAURANTS web-research model calls (each may perform multiple web searches). Configure spending limits and usage controls before broad public distribution. The hosted demo is available for evaluation; production-grade abuse prevention and cost controls remain important future work. The default six-candidate cap limits cost and coverage; no guarantee of finding the absolute lowest price across every restaurant. If no price can be found, the UI shows unpriced candidates and any available websites. No automatic checkout, availability guarantee, delivery fee comparison, or payment processing. No real food order is placed.
 
 ## Files
 
