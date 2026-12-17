@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ARENA — 1v1</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div id="game-root">
+    <canvas id="game-canvas"></canvas>
+
+    <!-- Start / menus -->
+    <div id="overlay" class="overlay">
+      <div class="overlay-bg"></div>
+      <div class="overlay-content" id="menu-start">
+        <p class="brand">ARENA</p>
+        <h1 class="tagline">One opponent. No exit.</h1>
+        <p class="blurb">Eliminate the computer fighter in a closed combat pit. First to three kills wins.</p>
+        <button type="button" id="btn-start" class="btn-primary">Enter Arena</button>
+        <ul class="controls-hint">
+          <li><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> Move</li>
+          <li><kbd>Mouse</kbd> Look</li>
+          <li><kbd>Click</kbd> Fire</li>
+          <li><kbd>R</kbd> Reload · <kbd>Space</kbd> Jump</li>
+        </ul>
+      </div>
+
+      <div class="overlay-content hidden" id="menu-end">
+        <p class="brand brand-sm">ARENA</p>
+        <h1 class="tagline" id="end-title">Victory</h1>
+        <p class="blurb" id="end-blurb">You cleared the pit.</p>
+        <p class="scoreline" id="end-score">3 — 1</p>
+        <button type="button" id="btn-restart" class="btn-primary">Fight Again</button>
+      </div>
+    </div>
+
+    <!-- In-game HUD -->
+    <div id="hud" class="hud hidden">
+      <div class="hud-top">
+        <div class="scoreboard">
+          <span class="you">YOU <strong id="score-player">0</strong></span>
+          <span class="sep">·</span>
+          <span class="foe">FOE <strong id="score-enemy">0</strong></span>
+        </div>
+        <div class="match-meta">Best of 5 · First to 3</div>
+      </div>
+
+      <div class="crosshair" id="crosshair">
+        <span class="ch-h"></span>
+        <span class="ch-v"></span>
+        <span class="ch-dot"></span>
+      </div>
+
+      <div class="hud-bottom">
+        <div class="stat health">
+          <label>Integrity</label>
+          <div class="bar"><div class="fill" id="player-health"></div></div>
+          <span class="val" id="player-health-text">100</span>
+        </div>
+        <div class="stat ammo">
+          <label>Magazine</label>
+          <span class="ammo-count"><strong id="ammo-current">12</strong><span>/12</span></span>
+        </div>
+      </div>
+
+      <div id="damage-vignette" class="damage-vignette"></div>
+      <div id="hit-marker" class="hit-marker"></div>
+      <p id="toast" class="toast"></p>
+    </div>
+
+    <p id="pointer-hint" class="pointer-hint hidden">Click to lock mouse · Esc to release</p>
+  </div>
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+  <script type="module" src="js/game.js"></script>
+</body>
+</html>
